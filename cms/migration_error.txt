@@ -1,0 +1,26 @@
+﻿
+   INFO  Running migrations.  
+
+  2026_01_27_220300_create_media_table  5ms FAIL
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'media' already exists (Connection: mysql, SQL: create table `media` (`id` bigint unsigned not null auto_increment primary key, `mediable_type` varchar(255) not null, `mediable_id` bigint unsigned not null, `filename` varchar(255) not null, `path` varchar(255) not null, `disk` varchar(255) not null default 'public', `mime_type` varchar(255) null, `width` int unsigned null, `height` int unsigned null, `size` bigint unsigned null, `alt_text` varchar(255) null, `sort_order` int not null default '0', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci')
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:829
+    825Γûò                     $this->getName(), $query, $this->prepareBindings($bindings), $e
+    826Γûò                 );
+    827Γûò             }
+    828Γûò 
+  Γ₧£ 829Γûò             throw new QueryException(
+    830Γûò                 $this->getName(), $query, $this->prepareBindings($bindings), $e
+    831Γûò             );
+    832Γûò         }
+    833Γûò     }
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:587
+      PDOException::("SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'media' already exists")
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:587
+      PDOStatement::execute()
+
